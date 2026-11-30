@@ -131,3 +131,55 @@ Name
 ----
 Domain Users
 GS_FC_Students
+
+
+PS C:\Users\Administrator> Get-ADGroup "GS_FC_Staff" -Properties MemberOf | Select-Object -ExpandProperty MemberOf
+PS C:\Users\Administrator> Get-ADGroup "GS_All_Faculty_Staff" -Properties MemberOf | Select-Object -ExpandProperty MemberOf
+CN=GS_Academic_Staff,OU=Groups,DC=ad,DC=utm,DC=net
+PS C:\Users\Administrator> Get-ADGroup "GS_Academic_Staff" -Properties MemberOf | Select-Object -ExpandProperty MemberOf
+CN=GS_All_UTM_Staff,OU=Groups,DC=ad,DC=utm,DC=net
+PS C:\Users\Administrator> Get-ADGroup "GS_FC_Students" -Properties MemberOf | Select-Object -ExpandProperty MemberOf
+CN=GS_All_UTM_Students,OU=Groups,DC=ad,DC=utm,DC=net
+PS C:\Users\Administrator> Get-ADGroup "GS_FEE_Staff" -Properties MemberOf | Select-Object -ExpandProperty MemberOf
+PS C:\Users\Administrator> Get-ADGroup "GS_FAI_Staff" -Properties MemberOf | Select-Object -ExpandProperty MemberOf
+PS C:\Users\Administrator> Import-Csv "C:\AD-UserExpansion\AD_User_Creation_Report.csv" |
+>> ForEach-Object {
+>>     Get-ADUser -Identity $_.Username -Properties Enabled |
+>>     Select-Object SamAccountName,Enabled
+>> } | Format-Table -AutoSize
+
+SamAccountName Enabled
+-------------- -------
+nurulhuda        False
+hafizrahman      False
+amirulhakim      False
+sarahaziz        False
+abdelmahmoud     False
+faridahassan     False
+danielwoong      False
+ainasyafiqah     False
+muhammadfaiz     False
+roslanismail     False
+izzatnordin      False
+nurainfarhana    False
+khairulamin      False
+syafiqahrahim    False
+amirhaziq        False
+azmanrazak       False
+nabilahomar      False
+danishfarhan     False
+rohanimahmud     False
+syedfaizal       False
+firdausazlan     False
+nurshamimi       False
+muhammadazri     False
+hafizahmad       False
+hafizsports      False
+nurulsyazana     False
+izzahrahman      False
+amirulsyafiq     False
+syazwanali       False
+norfazlina       False
+sitihaida        False
+hafizuddin       False
+azlinaomar       False
