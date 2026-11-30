@@ -1,0 +1,133 @@
+PS C:\Users\Administrator> New-Item -Path C:\AD-UserExpansion -ItemType Directory -Force
+
+
+    Directory: C:\
+
+
+Mode                LastWriteTime         Length Name
+----                -------------         ------ ----
+d-----       11/30/2026   4:26 PM                AD-UserExpansion
+
+
+PS C:\Users\Administrator> notepad C:\AD-UserExpansion\Create-ADUsers.ps1
+PS C:\Users\Administrator> Set-ExecutionPolicy -Scope Process Bypass -Force
+PS C:\Users\Administrator>
+PS C:\Users\Administrator> & "C:\AD-UserExpansion\Create-ADUsers.ps1"
+Get-ADOrganizationalUnit : Directory object not found
+At C:\AD-UserExpansion\Create-ADUsers.ps1:84 char:15
++ ...   if (-not (Get-ADOrganizationalUnit -Identity $OU -ErrorAction Silen ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (OU=Undergraduat...d,DC=utm,DC=net:ADOrganizationalUnit) [Get-ADOrganizationalUnit], ADIdentityNotFoundExcep
+   tion
+    + FullyQualifiedErrorId : ActiveDirectoryCmdlet:Microsoft.ActiveDirectory.Management.ADIdentityNotFoundException,Microsoft.ActiveDirectory.Management.
+   Commands.GetADOrganizationalUnit
+
+Created: nurulhuda
+Created: hafizrahman
+Created: amirulhakim
+Created: sarahaziz
+Created: abdelmahmoud
+Created: faridahassan
+Created: danielwoong
+Created: ainasyafiqah
+Created: muhammadfaiz
+Created: roslanismail
+Created: izzatnordin
+Created: nurainfarhana
+Created: khairulamin
+Created: syafiqahrahim
+Created: amirhaziq
+Created: azmanrazak
+Created: nabilahomar
+Created: danishfarhan
+WARNING: Problem creating rohanimahmud : Directory object not found
+Created: syedfaizal
+Created: firdausazlan
+Created: nurshamimi
+Created: muhammadazri
+Created: hafizahmad
+Created: hafizsports
+Created: nurulsyazana
+Created: izzahrahman
+Created: amirulsyafiq
+Created: syazwanali
+Created: norfazlina
+Created: sitihaida
+Created: hafizuddin
+Created: azlinaomar
+
+Account creation process completed.
+Report: C:\AD-UserExpansion\AD_User_Creation_Report.csv
+PS C:\Users\Administrator> notepad C:\AD-UserExpansion\Create-ADUsers.ps1
+PS C:\Users\Administrator> Import-Csv C:\AD-UserExpansion\AD_User_Creation_Report.csv |
+>> Format-Table Username, Status, Group -AutoSize
+
+Username      Status                            Group
+--------      ------                            -----
+nurulhuda     Created - Disabled                GS_FC_Staff
+hafizrahman   Created - Disabled                GS_FC_Staff
+amirulhakim   Created - Disabled                GS_FC_Students
+sarahaziz     Created - Disabled                GS_FC_Students
+abdelmahmoud  Created - Disabled                GS_FC_Students
+faridahassan  Created - Disabled                GS_FS_Staff
+danielwoong   Created - Disabled                GS_FS_Staff
+ainasyafiqah  Created - Disabled                GS_FS_Students
+muhammadfaiz  Created - Disabled                GS_FS_Students
+roslanismail  Created - Disabled                GS_FEE_Staff
+izzatnordin   Created - Disabled                GS_FEE_Students
+nurainfarhana Created - Disabled                GS_FEE_Students
+khairulamin   Created - Disabled                GS_FCE_Staff
+syafiqahrahim Created - Disabled                GS_FCE_Students
+amirhaziq     Created - Disabled                GS_FCE_Students
+azmanrazak    Created - Disabled                GS_FAI_Staff
+nabilahomar   Created - Disabled                GS_FAI_Students
+danishfarhan  Created - Disabled                GS_FAI_Students
+rohanimahmud  Error: Directory object not found GS_Academic_Staff
+syedfaizal    Created - Disabled                GS_Academic_Staff
+firdausazlan  Created - Disabled                GS_UTMDigital_Staff
+nurshamimi    Created - Disabled                GS_HEP_Career
+muhammadazri  Created - Disabled                GS_HEP_Career_Peers
+hafizahmad    Created - Disabled                GS_HEP_Health
+hafizsports   Created - Disabled                GS_HEP_Sports
+nurulsyazana  Created - Disabled                GS_HEP_Sports_Athletes
+izzahrahman   Created - Disabled                GS_HEP_College
+amirulsyafiq  Created - Disabled                GS_HEP_College_JKP
+syazwanali    Created - Disabled                GS_HEP_Alumni
+norfazlina    Created - Disabled                GS_Registrar_Staff
+sitihaida     Created - Disabled                GS_Library_Staff
+hafizuddin    Created - Disabled                GS_Library_StudentAssistants
+azlinaomar    Created - Disabled                GS_Treasurer_Staff
+
+
+PS C:\Users\Administrator> Get-ADUser -Identity nurulhuda |
+>> Select-Object Name, SamAccountName, DistinguishedName, Enabled
+
+Name              SamAccountName DistinguishedName                                                                                               Enabled
+----              -------------- -----------------                                                                                               -------
+Nurul Huda Ismail nurulhuda      CN=Nurul Huda Ismail,OU=Staff,OU=Faculty Computing,OU=Faculty,OU=Academic and International,DC=ad,DC=utm,DC=net   False
+
+
+PS C:\Users\Administrator> Get-ADUser -Identity amirulhakim |
+>> Select-Object Name, SamAccountName, DistinguishedName, Enabled
+
+Name         SamAccountName DistinguishedName                                                                                             Enabled
+----         -------------- -----------------                                                                                             -------
+Amirul Hakim amirulhakim    CN=Amirul Hakim,OU=Students,OU=Faculty Computing,OU=Faculty,OU=Academic and International,DC=ad,DC=utm,DC=net   False
+
+
+PS C:\Users\Administrator> Get-ADPrincipalGroupMembership -Identity "nurulhuda" |
+>> Select-Object Name
+
+Name
+----
+Domain Users
+GS_FC_Staff
+
+
+PS C:\Users\Administrator> Get-ADPrincipalGroupMembership -Identity "amirulhakim" |
+>> Select-Object Name
+
+Name
+----
+Domain Users
+GS_FC_Students
