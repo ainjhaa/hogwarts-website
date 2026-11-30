@@ -1,31 +1,79 @@
-$groups = @(
-    "GS_FC_Staff",
-    "GS_FC_Students",
-    "GS_FS_Staff",
-    "GS_FS_Students",
-    "GS_FEE_Staff",
-    "GS_FEE_Students",
-    "GS_FCE_Staff",
-    "GS_FCE_Students",
-    "GS_FAI_Staff",
-    "GS_FAI_Students",
-    "GS_Academic_Staff",
-    "GS_Research_Staff",
-    "GS_HEP_Career",
-    "GS_HEP_Sports",
-    "GS_HEP_College",
-    "GS_HEP_Alumni",
-    "GS_HEP_Career_Peers",
-    "GS_HEP_Sports_Athletes",
-    "GS_HEP_College_JKP",
-    "GS_Registrar_Staff",
-    "GS_Library_Staff",
-    "GS_Library_StudentAssistants",
-    "GS_Treasurer_Staff"
-)
+ Get-ADOrganizationalUnit -Filter * |Select-Object name, distinguishedname | Sort-Object distinguishedname | Format-Table -AutoSize                   rator>
 
-foreach ($group in $groups) {
-    Get-ADGroup -Filter "SamAccountName -eq '$group'" `
-        -ErrorAction SilentlyContinue |
-        Select-Object Name, SamAccountName
-}
+name                              distinguishedname
+----                              -----------------
+Academic and International        OU=Academic and International,DC=ad,DC=utm,DC=net
+Career Center                     OU=Career Center,OU=Student and Alumni Affairs,DC=ad,DC=utm,DC=net
+Domain Controllers                OU=Domain Controllers,DC=ad,DC=utm,DC=net
+Faculty Artificial Intelligence   OU=Faculty Artificial Intelligence,OU=Faculty,OU=Academic and International,DC=ad,DC=utm,DC=net
+Faculty Civil Engineering         OU=Faculty Civil Engineering,OU=Faculty,OU=Academic and International,DC=ad,DC=utm,DC=net
+Faculty Computing                 OU=Faculty Computing,OU=Faculty,OU=Academic and International,DC=ad,DC=utm,DC=net
+Faculty Electrical Engineering    OU=Faculty Electrical Engineering,OU=Faculty,OU=Academic and International,DC=ad,DC=utm,DC=net
+Faculty Science                   OU=Faculty Science,OU=Faculty,OU=Academic and International,DC=ad,DC=utm,DC=net
+Faculty                           OU=Faculty,OU=Academic and International,DC=ad,DC=utm,DC=net
+Groups                            OU=Groups,DC=ad,DC=utm,DC=net
+IT_Admin_PCs                      OU=IT_Admin_PCs,OU=UTM_Workstations,DC=ad,DC=utm,DC=net
+Library                           OU=Library,DC=ad,DC=utm,DC=net
+Postgraduate School               OU=Postgraduate School,OU=Academic and International,DC=ad,DC=utm,DC=net
+Registrar                         OU=Registrar,DC=ad,DC=utm,DC=net
+Research and Innovation           OU=Research and Innovation,DC=ad,DC=utm,DC=net
+Residential College Accommodation OU=Residential College Accommodation,OU=Student and Alumni Affairs,DC=ad,DC=utm,DC=net
+Sports Excellence Center          OU=Sports Excellence Center,OU=Student and Alumni Affairs,DC=ad,DC=utm,DC=net
+Staff                             OU=Staff,OU=Faculty Artificial Intelligence,OU=Faculty,OU=Academic and International,DC=ad,DC=utm,DC=net
+Staff                             OU=Staff,OU=Faculty Civil Engineering,OU=Faculty,OU=Academic and International,DC=ad,DC=utm,DC=net
+Staff                             OU=Staff,OU=Faculty Computing,OU=Faculty,OU=Academic and International,DC=ad,DC=utm,DC=net
+Staff                             OU=Staff,OU=Faculty Electrical Engineering,OU=Faculty,OU=Academic and International,DC=ad,DC=utm,DC=net
+Staff                             OU=Staff,OU=Faculty Science,OU=Faculty,OU=Academic and International,DC=ad,DC=utm,DC=net
+Staff_PCs                         OU=Staff_PCs,OU=UTM_Workstations,DC=ad,DC=utm,DC=net
+Student and Alumni Affairs        OU=Student and Alumni Affairs,DC=ad,DC=utm,DC=net
+Student_Labs                      OU=Student_Labs,OU=UTM_Workstations,DC=ad,DC=utm,DC=net
+Students                          OU=Students,OU=Faculty Artificial Intelligence,OU=Faculty,OU=Academic and International,DC=ad,DC=utm,DC=net
+Students                          OU=Students,OU=Faculty Civil Engineering,OU=Faculty,OU=Academic and International,DC=ad,DC=utm,DC=net
+Students                          OU=Students,OU=Faculty Computing,OU=Faculty,OU=Academic and International,DC=ad,DC=utm,DC=net
+Students                          OU=Students,OU=Faculty Electrical Engineering,OU=Faculty,OU=Academic and International,DC=ad,DC=utm,DC=net
+Students                          OU=Students,OU=Faculty Science,OU=Faculty,OU=Academic and International,DC=ad,DC=utm,DC=net
+Treasurer                         OU=Treasurer,DC=ad,DC=utm,DC=net
+Undergraduate School              OU=Undergraduate School,OU=Academic and International,DC=ad,DC=utm,DC=net
+UTM Alumni                        OU=UTM Alumni,OU=Student and Alumni Affairs,DC=ad,DC=utm,DC=net
+UTM Health Center                 OU=UTM Health Center,OU=Student and Alumni Affairs,DC=ad,DC=utm,DC=net
+UTM_Workstations                  OU=UTM_Workstations,DC=ad,DC=utm,DC=net
+UTMDigital                        OU=UTMDigital,OU=Research and Innovation,DC=ad,DC=utm,DC=net
+
+
+PS C:\Users\Administrator> Get-ADGroup -Filter * | Where-Object {$_.Name -like "GS_*"} |Select-Object name, groupscope, groupcategory |Sort-Object name | Format-Table -AutoSize
+
+name                         groupscope groupcategory
+----                         ---------- -------------
+GS_Academic_Postgrad             Global      Security
+GS_Academic_Staff                Global      Security
+GS_Academic_Undergrad            Global      Security
+GS_Admin_Support_Staff           Global      Security
+GS_All_Faculty_Staff             Global      Security
+GS_All_UTM_Staff                 Global      Security
+GS_All_UTM_Students              Global      Security
+GS_FAI_Staff                     Global      Security
+GS_FAI_Students                  Global      Security
+GS_FC_Staff                      Global      Security
+GS_FC_Students                   Global      Security
+GS_FCE_Staff                     Global      Security
+GS_FCE_Students                  Global      Security
+GS_FEE_Staff                     Global      Security
+GS_FEE_Students                  Global      Security
+GS_FS_Staff                      Global      Security
+GS_FS_Students                   Global      Security
+GS_HEP_Alumni                    Global      Security
+GS_HEP_Career                    Global      Security
+GS_HEP_Career_Peers              Global      Security
+GS_HEP_College                   Global      Security
+GS_HEP_College_JKP               Global      Security
+GS_HEP_Health                    Global      Security
+GS_HEP_Sports                    Global      Security
+GS_HEP_Sports_Athletes           Global      Security
+GS_HEP_Staff                     Global      Security
+GS_HEP_Student_Reps              Global      Security
+GS_IT_Help_Admins                Global      Security
+GS_Library_Staff                 Global      Security
+GS_Library_StudentAssistants     Global      Security
+GS_Registrar_Staff               Global      Security
+GS_Treasurer_Staff               Global      Security
+GS_UTMDigital_Staff              Global      Security
