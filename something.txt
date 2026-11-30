@@ -1,0 +1,31 @@
+$groups = @(
+    "GS_FC_Staff",
+    "GS_FC_Students",
+    "GS_FS_Staff",
+    "GS_FS_Students",
+    "GS_FEE_Staff",
+    "GS_FEE_Students",
+    "GS_FCE_Staff",
+    "GS_FCE_Students",
+    "GS_FAI_Staff",
+    "GS_FAI_Students",
+    "GS_Academic_Staff",
+    "GS_Research_Staff",
+    "GS_HEP_Career",
+    "GS_HEP_Sports",
+    "GS_HEP_College",
+    "GS_HEP_Alumni",
+    "GS_HEP_Career_Peers",
+    "GS_HEP_Sports_Athletes",
+    "GS_HEP_College_JKP",
+    "GS_Registrar_Staff",
+    "GS_Library_Staff",
+    "GS_Library_StudentAssistants",
+    "GS_Treasurer_Staff"
+)
+
+foreach ($group in $groups) {
+    Get-ADGroup -Filter "SamAccountName -eq '$group'" `
+        -ErrorAction SilentlyContinue |
+        Select-Object Name, SamAccountName
+}
