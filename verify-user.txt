@@ -1,0 +1,64 @@
+PS C:\Users\Administrator>
+>> foreach ($Group in $FacultyGroups) {
+>>     Write-Host "`n===== $Group =====" -ForegroundColor Cyan
+>>
+>>     Get-ADGroup $Group -Properties MemberOf |
+>>     Select-Object Name,MemberOf
+>> }
+
+===== GS_FC_Staff =====
+
+
+===== GS_FS_Staff =====
+
+===== GS_FEE_Staff =====
+
+===== GS_FCE_Staff =====
+
+===== GS_FAI_Staff =====
+Name         MemberOf
+----         --------
+GS_FC_Staff  {CN=GS_All_Faculty_Staff,OU=Groups,DC=ad,DC=utm,DC=net}
+GS_FS_Staff  {CN=GS_All_Faculty_Staff,OU=Groups,DC=ad,DC=utm,DC=net}
+GS_FEE_Staff {CN=GS_All_Faculty_Staff,OU=Groups,DC=ad,DC=utm,DC=net}
+GS_FCE_Staff {CN=GS_All_Faculty_Staff,OU=Groups,DC=ad,DC=utm,DC=net}
+GS_FAI_Staff {CN=GS_All_Faculty_Staff,OU=Groups,DC=ad,DC=utm,DC=net}
+
+
+PS C:\Users\Administrator> foreach ($Group in $FacultyGroups) {
+>>
+>>     $Existing = Get-ADGroupMember -Identity $ParentGroup |
+>>                 Where-Object {$_.SamAccountName -eq $Group}
+>>
+>>     if (-not $Existing) {
+>>         Add-ADGroupMember -Identity $ParentGroup -Members $Group
+>>
+>>         Write-Host "Added $Group to $ParentGroup" -ForegroundColor Green
+>>     }
+>>     else {
+>>         Write-Host "$Group already exists in $ParentGroup" -ForegroundColor Yellow
+>>     }
+>> }
+GS_FC_Staff already exists in GS_All_Faculty_Staff
+GS_FS_Staff already exists in GS_All_Faculty_Staff
+GS_FEE_Staff already exists in GS_All_Faculty_Staff
+GS_FCE_Staff already exists in GS_All_Faculty_Staff
+GS_FAI_Staff already exists in GS_All_Faculty_Staff
+PS C:\Users\Administrator> Get-ADGroup "GS_FC_Staff" -Properties MemberOf |
+>> Select-Object -ExpandProperty MemberOf
+CN=GS_All_Faculty_Staff,OU=Groups,DC=ad,DC=utm,DC=net
+PS C:\Users\Administrator>
+PS C:\Users\Administrator> Get-ADGroup "GS_FEE_Staff" -Properties MemberOf |
+>> Select-Object -ExpandProperty MemberOf
+CN=GS_All_Faculty_Staff,OU=Groups,DC=ad,DC=utm,DC=net
+PS C:\Users\Administrator>
+PS C:\Users\Administrator> Get-ADGroup "GS_FAI_Staff" -Properties MemberOf |
+>> Select-Object -ExpandProperty MemberOf
+CN=GS_All_Faculty_Staff,OU=Groups,DC=ad,DC=utm,DC=net
+PS C:\Users\Administrator> Get-ADPrincipalGroupMembership -Identity "nurulhuda" |
+>> Select-Object Name
+
+Name
+----
+Domain Users
+GS_FC_Staff
