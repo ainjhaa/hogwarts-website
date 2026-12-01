@@ -199,3 +199,91 @@ ObjectClass       : group
 ObjectGUID        : bdc66a9c-71bc-497a-85a4-07a558402264
 SamAccountName    : GS_HEP_College_JKP
 SID               : S-1-5-21-2111295798-2474769530-2264880358-1120
+
+PS C:\Users\Administrator> $Report | Format-Table username, SamAccountName, Status -AutoSize
+
+Username      SamAccountName Status
+--------      -------------- ------
+nurulhuda                    Created - Disabled
+hafizrahman                  Created - Disabled
+amirulhakim                  Created - Disabled
+sarahaziz                    Created - Disabled
+abdelmahmoud                 Created - Disabled
+faridahassan                 Created - Disabled
+danielwoong                  Created - Disabled
+ainasyafiqah                 Created - Disabled
+muhammadfaiz                 Created - Disabled
+roslanismail                 Created - Disabled
+izzatnordin                  Created - Disabled
+nurainfarhana                Created - Disabled
+khairulamin                  Created - Disabled
+syafiqahrahim                Created - Disabled
+amirhaziq                    Created - Disabled
+azmanrazak                   Created - Disabled
+nabilahomar                  Created - Disabled
+danishfarhan                 Created - Disabled
+rohanimahmud                 Created - Disabled
+syedfaizal                   Created - Disabled
+firdausazlan                 Created - Disabled
+nurshamimi                   Created - Disabled
+muhammadazri                 Created - Disabled
+hafizahmad                   Created - Disabled
+hafizsports                  Created - Disabled
+nurulsyazana                 Created - Disabled
+izzahrahman                  Created - Disabled
+amirulsyafiq                 Created - Disabled
+syazwanali                   Created - Disabled
+norfazlina                   Created - Disabled
+sitihaida                    Created - Disabled
+hafizuddin                   Created - Disabled
+azlinaomar                   Created - Disabled
+
+
+PS C:\Users\Administrator> foreach ($User in $Report) {
+>>     $ADUser = Get-ADUser -Identity $User.Username `
+>>         -Properties Enabled, DistinguishedName `
+>>         -ErrorAction SilentlyContinue
+>>
+>>     if ($null -eq $ADUser) {
+>>         Write-Host "$($User.SamAccountName) - NOT FOUND" -ForegroundColor Red
+>>     }
+>>     elseif ($ADUser.Enabled -eq $false) {
+>>         Write-Host "$($User.SamAccountName) - EXISTS, DISABLED" -ForegroundColor Green
+>>     }
+>>     else {
+>>         Write-Host "$($User.SamAccountName) - ENABLED" -ForegroundColor Yellow
+>>     }
+>> }
+ - EXISTS, DISABLED
+ - EXISTS, DISABLED
+ - EXISTS, DISABLED
+ - EXISTS, DISABLED
+ - EXISTS, DISABLED
+ - EXISTS, DISABLED
+ - EXISTS, DISABLED
+ - EXISTS, DISABLED
+ - EXISTS, DISABLED
+ - EXISTS, DISABLED
+ - EXISTS, DISABLED
+ - EXISTS, DISABLED
+ - EXISTS, DISABLED
+ - EXISTS, DISABLED
+ - EXISTS, DISABLED
+ - EXISTS, DISABLED
+ - EXISTS, DISABLED
+ - EXISTS, DISABLED
+ - EXISTS, DISABLED
+ - EXISTS, DISABLED
+ - EXISTS, DISABLED
+ - EXISTS, DISABLED
+ - EXISTS, DISABLED
+ - EXISTS, DISABLED
+ - EXISTS, DISABLED
+ - EXISTS, DISABLED
+ - EXISTS, DISABLED
+ - EXISTS, DISABLED
+ - EXISTS, DISABLED
+ - EXISTS, DISABLED
+ - EXISTS, DISABLED
+ - EXISTS, DISABLED
+ - EXISTS, DISABLED
