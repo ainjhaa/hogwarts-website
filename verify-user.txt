@@ -62,3 +62,140 @@ Name
 ----
 Domain Users
 GS_FC_Staff
+
+PS C:\Users\Administrator> Get-ADGroupMember -Identity "GS_All_UTM_Staff" -Recursive | Where-Object {$_.SamAccountName -eq "nurulhuda"} | Select-Object name, samaccountname, objectclass
+
+name              samaccountname objectclass
+----              -------------- -----------
+Nurul Huda Ismail nurulhuda      user
+
+
+PS C:\Users\Administrator> Get-ADAccountAuthorizationGroup -Identity "nurulhuda" | Select-Object name,samaccountname
+
+name                               samaccountname
+----                               --------------
+Everyone                           Everyone
+Authenticated Users                Authenticated Users
+GS_All_Faculty_Staff               GS_All_Faculty_Staff
+Domain Users                       Domain Users
+GS_All_UTM_Staff                   GS_All_UTM_Staff
+GS_FC_Staff                        GS_FC_Staff
+GS_Academic_Staff                  GS_Academic_Staff
+Pre-Windows 2000 Compatible Access Pre-Windows 2000 Compatible Access
+Users                              Users
+
+PS C:\Users\Administrator> foreach ($group in $StudentGroups){
+>> Write-Host "==== $group ====" -ForegroundColor cyan
+>> Get-ADGroup $group -Properties MemberOf
+>> Select-Object name, memberof }
+==== GS_FC_Students ====
+
+
+DistinguishedName : CN=GS_FC_Students,OU=Students,OU=Faculty Computing,OU=Faculty,OU=Academic and International,DC=ad,DC=utm,DC=net
+GroupCategory     : Security
+GroupScope        : Global
+MemberOf          : {CN=GS_All_UTM_Students,OU=Groups,DC=ad,DC=utm,DC=net}
+Name              : GS_FC_Students
+ObjectClass       : group
+ObjectGUID        : f2d89418-e391-4a54-a240-1d445803a216
+SamAccountName    : GS_FC_Students
+SID               : S-1-5-21-2111295798-2474769530-2264880358-1128
+
+==== GS_FS_Students ====
+DistinguishedName : CN=GS_FS_Students,OU=Students,OU=Faculty Science,OU=Faculty,OU=Academic and International,DC=ad,DC=utm,DC=net
+GroupCategory     : Security
+GroupScope        : Global
+MemberOf          : {CN=GS_All_UTM_Students,OU=Groups,DC=ad,DC=utm,DC=net}
+Name              : GS_FS_Students
+ObjectClass       : group
+ObjectGUID        : 03e6564f-c496-4ac4-8a45-f65394490b5c
+SamAccountName    : GS_FS_Students
+SID               : S-1-5-21-2111295798-2474769530-2264880358-1130
+
+==== GS_FEE_Students ====
+DistinguishedName : CN=GS_FEE_Students,OU=Students,OU=Faculty Electrical Engineering,OU=Faculty,OU=Academic and International,DC=ad,DC=utm,DC=net
+GroupCategory     : Security
+GroupScope        : Global
+MemberOf          : {CN=GS_All_UTM_Students,OU=Groups,DC=ad,DC=utm,DC=net}
+Name              : GS_FEE_Students
+ObjectClass       : group
+ObjectGUID        : 3c2da789-0b8f-46a5-86d7-cd69cf84e796
+SamAccountName    : GS_FEE_Students
+SID               : S-1-5-21-2111295798-2474769530-2264880358-1132
+
+==== GS_FCE_Students ====
+DistinguishedName : CN=GS_FCE_Students,OU=Students,OU=Faculty Civil Engineering,OU=Faculty,OU=Academic and International,DC=ad,DC=utm,DC=net
+GroupCategory     : Security
+GroupScope        : Global
+MemberOf          : {CN=GS_All_UTM_Students,OU=Groups,DC=ad,DC=utm,DC=net}
+Name              : GS_FCE_Students
+ObjectClass       : group
+ObjectGUID        : c9a1e6e7-fa26-414f-9b6d-f390373784f5
+SamAccountName    : GS_FCE_Students
+SID               : S-1-5-21-2111295798-2474769530-2264880358-1134
+
+==== GS_FAI_Students ====
+DistinguishedName : CN=GS_FAI_Students,OU=Students,OU=Faculty Artificial Intelligence,OU=Faculty,OU=Academic and International,DC=ad,DC=utm,DC=net
+GroupCategory     : Security
+GroupScope        : Global
+MemberOf          : {CN=GS_All_UTM_Students,OU=Groups,DC=ad,DC=utm,DC=net}
+Name              : GS_FAI_Students
+ObjectClass       : group
+ObjectGUID        : bdf6fb1b-5c3d-4c18-a7c6-c2555e326c97
+SamAccountName    : GS_FAI_Students
+SID               : S-1-5-21-2111295798-2474769530-2264880358-1136
+
+==== GS_Library_StudentAssistants ====
+DistinguishedName : CN=GS_Library_StudentAssistants,OU=Library,DC=ad,DC=utm,DC=net
+GroupCategory     : Security
+GroupScope        : Global
+MemberOf          : {CN=GS_All_UTM_Students,OU=Groups,DC=ad,DC=utm,DC=net}
+Name              : GS_Library_StudentAssistants
+ObjectClass       : group
+ObjectGUID        : 193e909a-d261-48a7-acf1-1615b065b9a2
+SamAccountName    : GS_Library_StudentAssistants
+SID               : S-1-5-21-2111295798-2474769530-2264880358-1125
+
+==== GS_HEP_Student_Reps ====
+DistinguishedName : CN=GS_HEP_Student_Reps,OU=Groups,DC=ad,DC=utm,DC=net
+GroupCategory     : Security
+GroupScope        : Global
+MemberOf          : {CN=GS_All_UTM_Students,OU=Groups,DC=ad,DC=utm,DC=net}
+Name              : GS_HEP_Student_Reps
+ObjectClass       : group
+ObjectGUID        : 703d43f9-0351-4053-a264-d244f536eaed
+SamAccountName    : GS_HEP_Student_Reps
+SID               : S-1-5-21-2111295798-2474769530-2264880358-1110
+
+==== GS_HEP_Career_Peers ====
+DistinguishedName : CN=GS_HEP_Career_Peers,OU=Career Center,OU=Student and Alumni Affairs,DC=ad,DC=utm,DC=net
+GroupCategory     : Security
+GroupScope        : Global
+MemberOf          : {CN=GS_HEP_Student_Reps,OU=Groups,DC=ad,DC=utm,DC=net}
+Name              : GS_HEP_Career_Peers
+ObjectClass       : group
+ObjectGUID        : 522af6fb-c62b-4519-bf6d-bdcd072f852c
+SamAccountName    : GS_HEP_Career_Peers
+SID               : S-1-5-21-2111295798-2474769530-2264880358-1115
+
+==== GS_HEP_Sports_Athletes ====
+DistinguishedName : CN=GS_HEP_Sports_Athletes,OU=Sports Excellence Center,OU=Student and Alumni Affairs,DC=ad,DC=utm,DC=net
+GroupCategory     : Security
+GroupScope        : Global
+MemberOf          : {CN=GS_HEP_Student_Reps,OU=Groups,DC=ad,DC=utm,DC=net}
+Name              : GS_HEP_Sports_Athletes
+ObjectClass       : group
+ObjectGUID        : 12bc5e2a-2d2e-4214-9317-0e3a6c309d7b
+SamAccountName    : GS_HEP_Sports_Athletes
+SID               : S-1-5-21-2111295798-2474769530-2264880358-1118
+
+==== GS_HEP_College_JKP ====
+DistinguishedName : CN=GS_HEP_College_JKP,OU=Residential College Accommodation,OU=Student and Alumni Affairs,DC=ad,DC=utm,DC=net
+GroupCategory     : Security
+GroupScope        : Global
+MemberOf          : {CN=GS_HEP_Student_Reps,OU=Groups,DC=ad,DC=utm,DC=net}
+Name              : GS_HEP_College_JKP
+ObjectClass       : group
+ObjectGUID        : bdc66a9c-71bc-497a-85a4-07a558402264
+SamAccountName    : GS_HEP_College_JKP
+SID               : S-1-5-21-2111295798-2474769530-2264880358-1120
