@@ -1,0 +1,27 @@
+PS C:\Users\Administrator> Get-WindowsFeature ADCS*
+
+Display Name                                            Name                       Install State
+------------                                            ----                       -------------
+    [ ] Certification Authority                         ADCS-Cert-Authority            Available
+    [ ] Certificate Enrollment Policy Web Service       ADCS-Enroll-Web-Pol            Available
+    [ ] Certificate Enrollment Web Service              ADCS-Enroll-Web-Svc            Available
+    [ ] Certification Authority Web Enrollment          ADCS-Web-Enrollment            Available
+    [ ] Network Device Enrollment Service               ADCS-Device-Enrollment         Available
+    [ ] Online Responder                                ADCS-Online-Cert               Available
+
+
+PS C:\Users\Administrator> Get-ADObject -SearchBase "CN=Configuration,DC=ad,DC=utm,DC=net" -LDAPFilter "(objectClass=pKIEnrollmentService)" -Properties dNSHostName,cn | Select-Object Name,dNSHostName
+PS C:\Users\Administrator> Get-ADObject -SearchBase "CN=Configuration,DC=ad,DC=utm,DC=net" -LDAPFilter "(objectClass=pKIEnrollmentService)" -Properties dNSHostName,cn
+PS C:\Users\Administrator> Get-WindowsFeature ADCS*
+
+Display Name                                            Name                       Install State
+------------                                            ----                       -------------
+    [ ] Certification Authority                         ADCS-Cert-Authority            Available
+    [ ] Certificate Enrollment Policy Web Service       ADCS-Enroll-Web-Pol            Available
+    [ ] Certificate Enrollment Web Service              ADCS-Enroll-Web-Svc            Available
+    [ ] Certification Authority Web Enrollment          ADCS-Web-Enrollment            Available
+    [ ] Network Device Enrollment Service               ADCS-Device-Enrollment         Available
+    [ ] Online Responder                                ADCS-Online-Cert               Available
+
+
+PS C:\Users\Administrator> Get-Service CertSvc -ErrorAction SilentlyContinue
